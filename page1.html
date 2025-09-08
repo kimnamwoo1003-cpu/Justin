@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <body>
+      <p>page1</p>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Fortune For Today</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: linear-gradient(135deg, #f9d423, #ff4e50);
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    #fortune-box {
+      background: #fff;
+      color: #444;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 20px auto;
+      width: 60%;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    button {
+      background: #ff6b6b;
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s;
+    }
+    button:hover {
+      background: #ee5253;
+      transform: scale(1.05);
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    #counter {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍪 Your Fortune For Today 🍪</h1>
+  <div id="fortune-box">Click the button to reveal your fortune!</div>
+  <br>
+  <button onclick="openFortune()">Open Fortune Cookie</button>
+  <div id="counter">Fortunes opened: 0</div>
+
+  <script>
+    const fortunes = [
+      "Good news will come to you by mail.",
+      "A fresh start will put you on your way.",
+      "You will find great fortune in unexpected places.",
+      "Adventure awaits you this weekend.",
+      "Happiness begins with facing life with a smile.",
+      "Your hard work will soon pay off.",
+      "An old friend will reappear in your life.",
+      "You will conquer obstacles to achieve success.",
+      "Trust your instincts—they will guide you well.",
+      "Something lost will soon turn up."
+    ];
+
+    let count = 0;
+
+    function openFortune() {
+      const box = document.getElementById("fortune-box");
+      const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+      box.style.opacity = 0; 
+      setTimeout(() => {
+        box.innerText = randomFortune;
+        box.style.opacity = 1;
+      }, 300);
+
+      count++;
+      document.getElementById("counter").innerText = "Fortunes opened: " + count;
+    }
+  </script>
+</body>
+</html>
